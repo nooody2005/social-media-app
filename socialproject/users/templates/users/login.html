@@ -3,3 +3,8 @@
     {{ form.as_p }}
     <input type="submit">
 </form>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>

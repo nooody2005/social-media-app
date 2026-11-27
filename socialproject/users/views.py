@@ -24,4 +24,4 @@ def user_login(request):
     else:
         form = LoginForm()
 
-    return render(request,'users/login.html',{'from':form})
+    return render(request,'users/login.html',{ 'form':form })
