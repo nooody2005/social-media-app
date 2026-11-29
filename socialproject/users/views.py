@@ -1,6 +1,7 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.contrib.auth import authenticate,login
+from django.contrib.auth.decorators import login_required
 
 # from socialproject.users.forms import LoginForm
 from .forms import LoginForm
@@ -25,3 +26,7 @@ def user_login(request):
         form = LoginForm()
 
     return render(request,'users/login.html',{ 'form':form })
+
+@login_required   # decorators to make the index for only logged in users 
+def index(request):
+    return render(request,'users/index.html')
