@@ -4,6 +4,8 @@
     <input type="submit">
 </form>
 
+<p><a href="{% url 'password_reset' %}">Forgot password? Click here to reset</a></p>
+
 <form method="POST" action="{% url 'logout' %}">
     {% csrf_token %}
     <button type="submit">Logout</button>
